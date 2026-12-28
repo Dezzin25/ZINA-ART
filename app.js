@@ -111,7 +111,7 @@
   document.querySelector('meta[name="description"]').content = metadata[id].description;
   document.querySelector('meta[property="og:title"]').content = metadata[id].title;
   document.querySelector('meta[property="og:description"]').content = metadata[id].description;
-  const selected = ['her-own-voice','he-asked-me','urban-icons','saint'].includes(id) ? 'work' : ['gallery','playboy'].includes(id) ? 'journal' : id;
+  const selected = ['her-own-voice','he-asked-me','urban-icons','saint'].includes(id) ? 'work' : ['gallery','playboy','holy-art'].includes(id) ? 'journal' : id;
   document.querySelectorAll('[data-nav]').forEach(el => { if (el.dataset.nav === selected) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current'); });
   initPage();
   main.classList.remove('page-enter');
