@@ -177,10 +177,9 @@
  box.querySelector('.lightbox-next').addEventListener('click', () => changeSlide(1));
  box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); changeSlide(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); changeSlide(1); } });
  zoomButton.addEventListener('click', () => { const yes = box.classList.toggle('zoomed'); zoomButton.setAttribute('aria-pressed',String(yes)); zoomButton.textContent = yes ? 'Fit image' : 'Zoom +'; });
- imageEl.addEventListener('click', () => zoomButton.click());
  let touchX=0, touchY=0;
  imageWrap.addEventListener('touchstart', e => { if (e.touches.length === 1) { touchX=e.touches[0].clientX; touchY=e.touches[0].clientY; } }, {passive:true});
- imageWrap.addEventListener('touchend', e => { if (box.classList.contains('zoomed') || !e.changedTouches.length) return; const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY; if (Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)*1.5) changeSlide(dx<0?1:-1); }, {passive:true});
+ imageWrap.addEventListener('touchend', e => { if (e.target === imageEl || box.classList.contains('zoomed') || !e.changedTouches.length) return; const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY; if (Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)*1.5) changeSlide(dx<0?1:-1); }, {passive:true});
  document.addEventListener('visibilitychange', () => { if (document.hidden) pauseAll(); });
  hydrate(menu); route(true);
 })();

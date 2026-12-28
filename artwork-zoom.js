@@ -1,63 +1,80 @@
 (() => {
-  const view = document.createElement('dialog');
-  view.className = 'art-detail';
-  view.setAttribute('aria-label', 'Enlarged artwork');
-  view.innerHTML = '<div class="detail-tools"><button aria-label="Zoom out">−</button><output></output><button aria-label="Zoom in">+</button><button aria-label="Close zoom" autofocus>×</button></div><div class="detail-scroll"><img draggable="false" alt=""></div>';
-  document.body.append(view);
-  const area = view.lastElementChild, image = area.firstElementChild;
-  const [minus, plus, close] = view.querySelectorAll('button');
-  let scale, ratio, drag;
-  function size(next, initial = false) {
-    const x = initial ? .5 : (area.scrollLeft + area.clientWidth / 2) / area.scrollWidth;
-    const y = initial ? .5 : (area.scrollTop + area.clientHeight / 2) / area.scrollHeight;
-    scale = Math.max(1, Math.min(3, next));
-    image.style.width = Math.min(area.clientWidth, area.clientHeight * ratio) * scale + 'px';
-    area.scrollLeft = area.scrollWidth * x - area.clientWidth / 2;
-    area.scrollTop = area.scrollHeight * y - area.clientHeight / 2;
-    view.querySelector('output').textContent = Math.round(scale * 100) + '%';
-    minus.disabled = scale === 1;
-    plus.disabled = scale === 3;
+  const selector = '#print img, .lfm .frame img, .lightbox:not(.zoomed) .lightbox-image';
+  const lens = document.createElement('canvas');
+  lens.className = 'art-lens';
+  lens.setAttribute('aria-hidden','true');
+  const ctx = lens.getContext('2d');
+  let active, pointer;
+  function hide() {
+    lens.remove();
+    active = pointer = null;
   }
-  function enlarge(source) {
-    image.src = source.currentSrc || source.src;
-    image.alt = source.alt;
-    ratio = source.naturalWidth / source.naturalHeight || source.width / source.height || 1;
-    view.showModal();
-    size(1.5, true);
+  function show(img, x, y, touch) {
+    if (!img.naturalWidth) return;
+    const r = img.getBoundingClientRect();
+    const fit = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
+    const w = img.naturalWidth * fit, h = img.naturalHeight * fit;
+    const left = r.left + (r.width-w)/2, top = r.top + (r.height-h)/2;
+    const u = x-left, v = y-top;
+    if (u<0 || v<0 || u>w || v>h) { lens.remove(); return; }
+    const d = Math.round(Math.min(touch ? 148 : 186, innerWidth*.42, innerHeight*.38));
+    const pixels = Math.round(d * Math.min(devicePixelRatio,3));
+    if (lens.width !== pixels || lens.height !== pixels) {
+      lens.width = lens.height = pixels;
+      lens.style.width = lens.style.height = d+'px';
+    }
+    const host = img.closest('dialog') || document.body;
+    if (lens.parentNode !== host) host.append(lens);
+    const clamp = (n,limit) => Math.max(4, Math.min(n, limit-d-4));
+    const lx = clamp(x-d/2,innerWidth);
+    const ly = clamp(touch ? (y>d+32 ? y-d-28 : y+32) : y-d/2,innerHeight);
+    lens.style.transform = 'translate3d('+lx+'px,'+ly+'px,0)';
+    ctx.setTransform(pixels/d,0,0,pixels/d,0,0);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0,0,d,d);
+    ctx.drawImage(img,d/2-u*2.35,d/2-v*2.35,w*2.35,h*2.35);
   }
+  document.addEventListener('pointerdown', e => {
+    if (!e.isPrimary) return hide();
+    if (!e.target.matches(selector)) return;
+    active = e.target;
+    pointer = e.pointerId;
+    if (e.pointerType !== 'mouse') active.setPointerCapture(pointer);
+    show(active,e.clientX,e.clientY,e.pointerType !== 'mouse');
+  });
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') {
+      if (!e.target.matches(selector)) return hide();
+      active = e.target;
+      pointer = e.pointerId;
+    }
+    if (active && pointer === e.pointerId) show(active,e.clientX,e.clientY,e.pointerType !== 'mouse');
+  });
+  document.addEventListener('pointerout', e => {
+    if (e.target === active && e.pointerType === 'mouse') hide();
+  });
+  for (const event of ['pointerup','pointercancel','close','scroll','visibilitychange','keydown'])
+    document.addEventListener(event,hide,true);
+  window.addEventListener('blur',hide);
+  window.addEventListener('resize',hide);
+  document.addEventListener('dragstart',e => { if(e.target.matches(selector)) e.preventDefault(); });
+  document.addEventListener('contextmenu',e => { if(active && e.target === active) e.preventDefault(); });
+  document.addEventListener('click', e => {
+    if(e.detail && e.target.closest('.lfm .frame')) e.preventDefault();
+  });
   const print = document.getElementById('print');
   if (print) {
-    print.setAttribute('role','button');
-    print.setAttribute('aria-label','Zoom in on artwork');
     print.tabIndex = 0;
-    print.onclick = () => enlarge(print.querySelector('img'));
+    print.setAttribute('aria-label','Use arrow keys to move the magnifier');
+    let x=.5,y=.5;
+    print.onblur = () => { hide(); x=y=.5; };
     print.onkeydown = e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); print.click(); }
+      if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(e.key)) return;
+      e.preventDefault();
+      x=Math.max(0,Math.min(1,x+(e.key==='ArrowRight'?.05:e.key==='ArrowLeft'?-.05:0)));
+      y=Math.max(0,Math.min(1,y+(e.key==='ArrowDown'?.05:e.key==='ArrowUp'?-.05:0)));
+      const img=print.querySelector('img'), r=img.getBoundingClientRect();
+      show(img,r.left+x*r.width,r.top+y*r.height,false);
     };
   }
-  document.addEventListener('click', e => {
-    const poster = e.target.closest('.lfm .frame');
-    if (poster && !e.metaKey && !e.ctrlKey) { e.preventDefault(); enlarge(poster.querySelector('img')); }
-  });
-  minus.onclick = () => size(scale - .5);
-  plus.onclick = () => size(scale + .5);
-  close.onclick = () => view.close();
-  view.onkeydown = e => {
-    if (e.key === '+' || e.key === '=') plus.click();
-    if (e.key === '-') minus.click();
-  };
-  window.addEventListener('resize', () => { if (view.open) size(scale); });
-  area.onpointerdown = e => {
-    if (e.button !== 0 || !e.isPrimary) { drag = null; return; }
-    drag = {x:e.clientX, y:e.clientY, left:area.scrollLeft, top:area.scrollTop};
-    area.setPointerCapture(e.pointerId);
-  };
-  area.onpointermove = e => {
-    if (!drag) return;
-    const dx = drag.x - e.clientX, dy = drag.y - e.clientY;
-    if (Math.hypot(dx,dy) > 5) drag.moved = true;
-    if (drag.moved && e.pointerType === 'mouse') area.scrollTo(drag.left + dx, drag.top + dy);
-  };
-  area.onpointercancel = () => { drag = null; };
-  area.onpointerup = () => { if (drag && !drag.moved) view.close(); drag = null; };
 })();
