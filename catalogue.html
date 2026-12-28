@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Girls 2023–2026 · ZINA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b1918;background:#e8e6e2;font:14px Arial,sans-serif;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;--red:#cd112b}
+a,button{color:inherit;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer}button:disabled{opacity:.24;cursor:default}button:hover:enabled,a:hover{color:var(--red)}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:0 3vw;height:clamp(54px,8vh,84px)}
+header a{font-size:25px;letter-spacing:-.08em;font-weight:900;transform:scaleX(1.24);transform-origin:left}
+header button{min-height:44px}header span,footer output{font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+main{display:grid;place-items:center;min-height:0;perspective:2200px;touch-action:pan-y pinch-zoom}
+#book{display:flex;position:relative;box-shadow:0 2px 3px #241c172b,0 5px 0 -2px #faf9f5,0 8px 0 -4px #aaa49b,0 18px 34px -9px #281c1545;transform-style:preserve-3d}
+.page{background:#fff;position:relative;container-type:inline-size;width:min(45vw,57vh);width:min(45vw,57dvh);aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:4.5% 0}
+.page:not(.solo){padding-block:2.25%}
+.page:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#2c1f181f,transparent 1%,#34221909 3%,transparent 8%)}
+.left:after{transform:scaleX(-1)}
+.page.cover:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 1px 1px #fff9,inset -1px 0 1px #ffffff50,inset 0 -1px 1px #10090030;background:
+linear-gradient(90deg,#271a1440, #ffffff50 .7%,#21191126 1.7%,#ffffff24 2.5%,transparent 5%,transparent 97%,#ffffff18 99.5%,#0001),
+linear-gradient(114deg,transparent 23%,#ffffff08 28%,#ffffff38 36%,#ffffff19 36.3%,#ffffff08 44%,transparent 50%,transparent 67%,#ffffff1a 78%,transparent 88%);
+background-size:100% 100%,165% 100%;background-position:0 0,68% 0;transition:background-position 1.15s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.page.cover:hover:after{background-position:0 0,18% 0}}
+.page:not(.solo):after{background:linear-gradient(90deg,#25170736,#35231313 1.7%,#fff3 4%,transparent 9%,transparent 98%,#291f0d09),linear-gradient(115deg,transparent 54%,#fff1 70%,transparent 84%)}
+@media(prefers-reduced-motion:no-preference){.page.turning:after{animation:paper-glint .68s ease both}
+@keyframes paper-glint{0%,100%{opacity:1}50%{opacity:.55;box-shadow:inset 3cqw 0 12cqw #fff9}}}
+
+.row{display:flex;align-items:baseline;justify-content:space-between;margin:0 6%;font-size:2.35cqw;letter-spacing:.055em;text-transform:uppercase;gap:2cqw}
+.row b{font-size:3.5cqw;font-weight:400;text-transform:none;letter-spacing:-.035em}
+.art{width:88%;height:80%;align-self:center;cursor:zoom-in}
+.art img{width:100%;height:100%;object-fit:contain;display:block}
+.cover{cursor:pointer;text-align:left;color:#111}
+.cover h1{font:900 26cqw/.78 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.055em;margin:0 0 0 4%;transform:scaleX(1.54);transform-origin:left;color:#141414}
+.cover .row{margin-top:2.5cqw;font-size:2.3cqw;letter-spacing:.13em}
+.cover-portrait{position:relative;overflow:hidden;flex:1;min-height:0}.cover-portrait img{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center;inset:0;background:#570d09;transform:scale(1.055);transform-origin:50% 24%}.cover.solo{padding:3.5% 0 0}.cover .row{margin-bottom:2.5cqw}
+.contents,.back{background:#f9f8f4}
+.contents h2,.back h2{margin:0 6%;font:italic 17cqw/1 Georgia,serif;letter-spacing:-.07em}
+.contents nav{margin:0 6%}
+.contents button{display:flex;width:100%;justify-content:space-between;align-items:baseline;font-size:6.5cqw;letter-spacing:-.055em;border-top:1px solid #bbb6af;padding:4cqw 0}
+.contents small{font-size:3cqw;letter-spacing:0;color:var(--red)}
+.back{background:var(--red);color:white}.back button:hover,.back a:hover{color:white;text-decoration:underline}
+footer{gap:2vw}footer button{font-size:28px;min-width:42px;height:44px}
+input{width:100%;min-width:0;accent-color:var(--red);cursor:pointer}output{white-space:nowrap;min-width:72px;text-align:center;font-variant-numeric:tabular-nums}
+dialog{background:#faf9f6;color:inherit;border:0;padding:22px;width:min(92vw,510px)}dialog::backdrop{background:#171411aa}
+dialog button{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:52px;font-size:20px;letter-spacing:-.04em;border-bottom:1px solid #ccc}
+#detail{padding:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#f9f8f4}
+#detail img{display:block;width:100%;height:100%;object-fit:contain;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+#detail button{position:absolute;right:12px;top:12px;border:0;background:#fff;border-radius:50%;width:46px;min-height:46px;justify-content:center;font-size:26px;z-index:2}
+.art-lens{position:fixed;top:0;left:0;pointer-events:none;border-radius:50%;box-shadow:0 0 0 2px white,0 2px 18px #0003}
+@media(max-aspect-ratio:1/1){.page{width:min(48vw,57dvh)}.page.solo{width:min(91vw,57dvh)}header span{display:none}header,footer{padding-inline:4vw}}
+.turning{backface-visibility:hidden;will-change:transform}
+@media(max-width:600px){.page:not(.solo) .row{font-size:3.6cqw}.row b{font-size:4.6cqw}.contents button{min-height:40px}}
+.credits{display:grid;justify-items:center;gap:2cqw;font-size:3.6cqw}.signature{width:19cqw;height:48cqw;background:url(assets/early/16.jpg) right bottom / 395cqw auto no-repeat;transform:rotate(90deg);filter:invert(1);mix-blend-mode:screen}.credits a:hover{text-decoration:underline}
+</style>
+<header><a href="index.html#/work" aria-label="ZINA — Work">ZINA</a><span>Girls &nbsp; / &nbsp; Catalogue 2023–2026</span><button id="menu">Contents ☰</button></header>
+<main><div id="book"></div></main>
+<footer><button id="prev" aria-label="Previous page">←</button><input id="seek" type="range" min="0" value="0" aria-label="Go to page"><output aria-live="polite"></output><button id="next" aria-label="Next page">→</button></footer>
+<dialog id="toc"><button data-close>Contents <span>×</span></button><nav></nav></dialog>
+<dialog id="detail" class="lightbox"><img class="lightbox-image" alt=""><button aria-label="Close artwork" data-close>×</button></dialog>
+<script src="catalogue-data.js"></script><script src="catalogue.js?v=full5"></script><script src="artwork-zoom.js?v=lens1"></script></html>
