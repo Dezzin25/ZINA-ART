@@ -21,7 +21,7 @@ function page(i){
    p.innerHTML=row('Zina Kazantseva','Amsterdam')+'<h2>Contents</h2><nav>'+links+'</nav>'+row('Girls / Selected works','01')
  }else if(i===end){
    p.classList.add('back')
-   p.innerHTML=row('ZINA','2023 — 2026')+'<div class="credits"><div class="signature" role="img" aria-label="Zina"></div><a href="mailto:zinakazantseva@gmail.com">zinakazantseva@gmail.com</a><a href="https://www.instagram.com/zinaidakazantseva/">@zinaidakazantseva ↗</a></div>'+row('<button data-go="0">Back to cover</button>','Amsterdam')
+   p.innerHTML='<a class="contact-link" href="index.html#/contact">Contact <span aria-hidden="true">↗︎</span></a>'
  }else{
    const w=works[i-2]
    p.innerHTML=row('ZINA','Girls / '+w.year)+'<button class="art"><img src="'+w.src+'" alt=""></button>'+row('<b></b>',num(i))
